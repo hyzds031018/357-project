@@ -1,0 +1,52 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Smart Street Lamp Sensor Data",
+  "description": "传感器数据格式定义",
+  "type": "object",
+  "required": ["deviceId", "timestamp", "temperature", "humidity", "motionDetected", "ledStatus"],
+  "properties": {
+    "deviceId": {
+      "type": "string",
+      "description": "设备唯一标识符",
+      "example": "lamp-001"
+    },
+    "timestamp": {
+      "type": "string",
+      "format": "date-time",
+      "description": "ISO 8601格式的时间戳",
+      "example": "2025-01-15T10:30:45Z"
+    },
+    "temperature": {
+      "type": "number",
+      "description": "温度值（摄氏度）",
+      "minimum": -40,
+      "maximum": 80,
+      "example": 28.5
+    },
+    "humidity": {
+      "type": "number",
+      "description": "湿度值（百分比）",
+      "minimum": 0,
+      "maximum": 100,
+      "example": 65.2
+    },
+    "motionDetected": {
+      "type": "boolean",
+      "description": "运动检测状态（true=检测到运动，false=无运动）",
+      "example": true
+    },
+    "ledStatus": {
+      "type": "string",
+      "enum": ["ON", "OFF"],
+      "description": "LED路灯状态",
+      "example": "ON"
+    },
+    "servoAngle": {
+      "type": "integer",
+      "description": "舵机角度（0-180度，可选字段）",
+      "minimum": 0,
+      "maximum": 180,
+      "example": 90
+    }
+  }
+}

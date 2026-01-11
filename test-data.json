@@ -1,0 +1,9 @@
+{
+  "deviceId": "lamp-001",
+  "timestamp": "2025-01-15T10:30:45Z",
+  "temperature": 28.5,
+  "humidity": 65.2,
+  "motionDetected": true,
+  "ledStatus": "ON",
+  "servoAngle": 90
+}
